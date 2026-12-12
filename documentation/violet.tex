@@ -1,0 +1,72 @@
+﻿\documentclass[a4paper,11pt]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{graphicx,url}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\begin{document}
+{\LARGE\bfseries Violet Creative Solutions}\par
+Jovan Milicevic \hfill KIDS, Assignment 7
+
+\section*{Home}
+I made a website for an art studio where a client can pick a piece from the portfolio and use it to explain what they want. For example, someone might like the colours in Red Fuji but want a painting of the mountains near Maribor.
+
+The home page in Figure~\ref{home} has four services. Click a card to open the portfolio with that service selected. The links at the top open Home, Portfolio and Commission from any page. Contact the studio opens the commission form.
+
+\begin{figure}[!h]
+\centering
+\includegraphics[width=.85\linewidth]{home.png}
+\caption{The four services on the home page.}\label{home}
+\end{figure}
+
+\section*{Opening the website locally}
+Clone the repository with Git, open the project folder and double click \texttt{site/index.html}. The pages use relative links so the same files work locally and on GitHub Pages.
+\begin{verbatim}
+git clone https://github.com/budlibu500/Violet-Creative-Solutions.git
+\end{verbatim}
+
+\section*{Project files}
+The \texttt{site} folder contains the three HTML pages and their shared \texttt{style.css}. I used CSS Grid for the cards and gallery. The images are in \texttt{site/images}. The artwork credits and website link are in \texttt{README.md}.
+
+The root folder also contains the wireframes and feature list from the previous assignment. I kept the screenshots, LaTeX source and PDF in \texttt{documentation}. The \texttt{.gitignore} file excludes temporary files from LaTeX and the editor.
+
+\clearpage
+\section*{Portfolio}
+Open \texttt{portfolio.html} from the menu to see all five images as shown in Figure~\ref{portfolio}. Selecting Abstract Landscape leaves Red Fuji and Mountain Rain. All work brings back the full gallery.
+
+\begin{figure}[!h]
+\centering
+\includegraphics[width=.79\linewidth]{portfolio.png}
+\caption{The portfolio with All work selected.}\label{portfolio}
+\end{figure}
+
+Click a picture to see a larger version and a sample brief (Figure~\ref{detail}). Use as reference takes the selected piece to the commission form. You can also use the button under the first picture to skip the extra step.
+
+\begin{figure}[!h]
+\centering
+\includegraphics[width=.65\linewidth]{detail.png}
+\caption{Red Fuji opened from the gallery.}\label{detail}
+\end{figure}
+
+I kept the titles, images, services and sample briefs in \texttt{projects.js}. The file \texttt{portfolio.js} reads the service from the link and displays the matching entries. For example, the Living Ink card opens \texttt{portfolio.html?service=living-ink}.
+
+\clearpage
+\section*{Commission}
+Figure~\ref{commission} shows \texttt{commission.html} after selecting Red Fuji. The link includes \texttt{?art=red-fuji} so \texttt{commission.js} can find the picture and select Abstract Landscape. You can change the reference on the same page without losing the text you typed.
+
+\begin{figure}[!h]
+\centering
+\includegraphics[width=.79\linewidth]{commission.png}
+\caption{The selected reference next to the commission form.}\label{commission}
+\end{figure}
+
+Describe the piece, enter a reply email and add a deadline if needed. Click Review request. The browser checks the description and email before showing the preview in Figure~\ref{review}. Choose Edit to make changes or Save a copy to download the request as a text file. The demo keeps the request in the browser and sends no email.
+
+\begin{figure}[!h]
+\centering
+\includegraphics[width=.6\linewidth]{review.png}
+\caption{Reviewing the request before saving a copy.}\label{review}
+\end{figure}
+
+\textbf{Publishing}
+The workflow in \texttt{.github/workflows/pages.yml} runs on pushes to \texttt{main} that change the site or the workflow. It checks that all three HTML files exist and have content, packages the \texttt{site} folder and deploys it to GitHub Pages.
+\end{document}
