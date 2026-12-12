@@ -1,0 +1,11 @@
+﻿*.log
+*.aux
+*.out
+*.synctex.gz
+*.toc
+*.fls
+*.fdb_latexmk
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
