@@ -1,23 +1,24 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Portfolio | Violet Creative Solutions</title>
+  <link rel="icon" type="image/png" href="images/violet-portrait.png">
   <link rel="stylesheet" href="style.css">
   <script defer src="projects.js"></script>
   <script defer src="portfolio.js"></script>
 </head>
 <body>
   <header>
-    <a class="brand" href="index.html"><strong>Violet</strong> <span>Creative Solutions</span></a>
+    <a class="brand" href="index.html"><img src="images/violet-portrait.png" alt=""><strong>VIOLET</strong> <span>Creative Solutions</span></a>
     <nav>
       <a href="index.html">Home</a>
       <a aria-current="page" href="portfolio.html">Portfolio</a>
       <a href="commission.html">Commission</a>
     </nav>
   </header>
-  <main>
+  <main class="portfolio">
     <h1>Portfolio</h1>
     <div class="filters" aria-label="Filter by service">
       <a href="portfolio.html">All work</a>
@@ -26,18 +27,19 @@
       <a href="?service=still-life">Still Life</a>
       <a href="?service=abstract-landscape">Abstract Landscape</a>
     </div>
-    <div id="gallery"></div>
+    <div id="gallery" aria-live="polite"></div>
     <dialog>
-      <button id="close" aria-label="Close project">&times;</button>
       <img id="large" src="images/red-fuji.jpg" alt="">
       <h2 id="title"></h2>
-      <p id="brief"></p>
-      <a id="reference" class="button">Use as reference &#8599;</a>
+      <p id="artist"></p>
+      <p id="description"></p>
+      <button id="close">Close</button>
+      <a id="reference" class="button">Use as reference</a>
     </dialog>
   </main>
   <footer>
-    <span>Violet Creative Solutions</span>
-    <a href="commission.html">Contact the studio &#8599;</a>
+    <span>© 2026 Violet Creative Solutions</span>
+    <a href="commission.html">Request a commission</a>
   </footer>
 </body>
 </html>
