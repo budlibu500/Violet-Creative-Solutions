@@ -58,8 +58,9 @@ header { border-bottom: 1px solid var(--brass); }
 nav { gap: 8px; padding-block: 1.8vh; }
 nav a { font-size: 15px; padding: 9px 23px; }
 footer { border-top: 1px solid var(--brass); padding-block: 2vh; font-size: 14px; }
-footer a { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
-footer a:hover { color: var(--gold); }
+footer button { font: inherit; padding: 0; }
+footer a, footer button { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+footer a:hover, footer button:hover { color: var(--gold); }
 /* Mint brush strokes for actions and the selected menu item */
 button, .button, .filters a {
   display: inline-block;
@@ -200,12 +201,14 @@ textarea { min-height: 15vh; resize: vertical; }
 .note { font-size: 14px; margin-top: 10px; color: var(--paper); }
 
 /* Project and request previews */
-dialog { width: min(94%, 560px); padding: 24px; background: var(--ink); border: 1px solid var(--brass); color: inherit; }
-dialog::backdrop { background: #0b1515c9; }
+dialog, #about { width: min(94%, 560px); padding: 24px; background: var(--ink); border: 1px solid var(--brass); color: inherit; }
+dialog::backdrop, #about::backdrop { background: #0b1515c9; }
+#about p { margin: 16px 0; }
 dialog img { width: 100%; max-height: 43vh; object-fit: contain; margin-bottom: 10px; }
 #artist { font-size: 14px; color: var(--gold); }
 #description, #preview { margin: 18px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 #edit, #close { margin-right: 6px; }
+#receipt p { color: var(--gold); margin-bottom: 16px; }
 
 @media (max-width: 1100px) {
   main { width: 92%; }
@@ -238,6 +241,8 @@ dialog img { width: 100%; max-height: 43vh; object-fit: contain; margin-bottom: 
   nav { gap: 2px; }
   nav a { padding: 9px 10px; font-size: 13px; }
   footer { font-size: 12px; gap: 10px; }
+  .studio footer { flex-wrap: wrap; }
+  .studio footer span { width: 100%; }
   footer a { text-align: right; }
   .brand { gap: 7px; }
   .brand span { font-size: 10px; width: 76px; }
