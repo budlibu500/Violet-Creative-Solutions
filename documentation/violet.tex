@@ -1,0 +1,95 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=2cm]{geometry}
+\usepackage{graphicx,url}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+{\LARGE\bfseries Violet Creative Solutions}\hfill Jovan Milicevic\\
+KIDS, Assignment 7
+
+I made a website for an art studio where a client can pick a piece from the portfolio and use it to explain what they want. For example, someone might like the colours in Red Fuji but want a painting of the mountains near Maribor.
+
+\begin{figure}[!h]
+\centering
+\includegraphics[width=.96\linewidth]{home.png}
+\caption{The four services on the home page.}\label{home}
+\end{figure}
+
+The home page (Figure~\ref{home}) has a card for each service. Click View work to open the portfolio with that service selected. The menu links all three pages. A brush stroke marks the current page so the selection is visible in black and white.
+
+\begin{figure}[!h]
+\begin{minipage}[c]{.48\linewidth}
+\centering
+\includegraphics[width=\linewidth]{about.png}
+\caption{About the studio.}\label{about}
+\end{minipage}\hfill
+\begin{minipage}[c]{.48\linewidth}
+\raggedright
+Click About the studio in the footer to see who works at Violet and what they do (Figure~\ref{about}). I used an HTML popover so you can close it and stay on the same page. The footer also links to the commission form.
+\end{minipage}
+\end{figure}
+
+\textbf{Opening the website locally}\\
+Clone the repository with Git, open the project folder and double click \texttt{site/index.html}.
+\begin{verbatim}
+git clone https://github.com/budlibu500/Violet-Creative-Solutions.git
+\end{verbatim}
+All three pages share \texttt{style.css}. I used Flexbox for the header and CSS Grid for the cards and gallery. On smaller screens the service cards move onto a second row and on a phone they stack vertically.
+
+\clearpage
+{\LARGE\bfseries Portfolio}
+
+\begin{figure}[!h]
+\centering
+\includegraphics[width=.95\linewidth]{portfolio.png}
+\caption{The portfolio with All work selected.}\label{portfolio}
+\end{figure}
+
+\begin{figure}[!h]
+\begin{minipage}[c]{.46\linewidth}
+\centering
+\includegraphics[width=\linewidth]{detail.png}
+\caption{Red Fuji and its description.}\label{detail}
+\end{minipage}\hfill
+\begin{minipage}[c]{.49\linewidth}
+\raggedright
+Open \texttt{portfolio.html} from the menu to see all five pictures (Figure~\ref{portfolio}). Selecting Abstract Landscape leaves Red Fuji and Mountain Rain. All work brings back the full gallery.\par
+Click a picture to see the artwork, the artist's name and a short description (Figure~\ref{detail}). Use as reference takes the picture to the commission form. The first picture also has a shortcut under it.\par
+I kept the artwork details in \texttt{projects.js}. When you select a filter, \texttt{portfolio.js} updates the link and the gallery without reloading the page. For example, Living Ink opens \texttt{portfolio.html?service=living-ink}.
+\end{minipage}
+\end{figure}
+
+\textbf{Images and styling}\\
+I kept the images in \texttt{site/images} and the fonts in \texttt{site/fonts}. The background is a campus screenshot from Deadlock.one showing the updated map in City Never Sleeps. I darkened the edges with CSS and added a little grain with an SVG texture. The buttons use the same SVG brush stroke as the selected menu item.
+
+\clearpage
+{\LARGE\bfseries Commission}
+
+\begin{figure}[!h]
+\centering
+\includegraphics[width=.89\linewidth]{commission.png}
+\caption{The selected reference next to the commission form.}\label{commission}
+\end{figure}
+
+Figure~\ref{commission} shows \texttt{commission.html} after selecting Red Fuji. The link ends in \texttt{?art=red-fuji}. I used \texttt{commission.js} to read that value, show Red Fuji and select Abstract Landscape. You can change the reference without losing the text you typed.
+
+\begin{figure}[!h]
+\begin{minipage}[c]{.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{review.png}
+\caption{Preview of the request.}\label{review}
+\end{minipage}\hfill
+\begin{minipage}[c]{.49\linewidth}
+\centering
+\includegraphics[width=\linewidth]{confirmation.png}
+\caption{Demo confirmation.}\label{confirmation}
+\end{minipage}
+\end{figure}
+
+Enter a description and a reply email. The deadline is optional. Click Review request to check the details (Figure~\ref{review}). The form flags missing fields and invalid email addresses. Choose Edit to make changes or Submit demo request to confirm (Figure~\ref{confirmation}). Save a copy downloads the request as a text file. The demo runs in the browser and sends no email.
+
+\textbf{Project files and publishing}\\
+The repository root contains the wireframes, feature list, \texttt{README.md} with the site link and \texttt{.gitignore} for temporary files. The screenshots, LaTeX source and PDF are in \texttt{documentation}.
+
+The GitHub Actions workflow in \texttt{.github/workflows/pages.yml} checks the three HTML files and deploys the \texttt{site} folder to GitHub Pages when a push to \texttt{main} changes the website or workflow.
+\end{document}

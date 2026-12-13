@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Commission | Violet Creative Solutions</title>
+    <link rel="icon" type="image/png" href="images/violet-portrait.png">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="projects.js"></script>
+    <script defer src="commission.js"></script>
+</head>
+<body>
+    <header>
+        <a class="brand" href="index.html"><img src="images/violet-portrait.png" alt=""><strong>VIOLET</strong> <span>Creative Solutions</span></a>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="portfolio.html">Portfolio</a>
+            <a aria-current="page" href="commission.html">Commission</a>
+        </nav>
+    </header>
+    <main>
+        <h1>Request a commission</h1>
+        <div class="commission">
+            <div>
+                <div class="print">
+                    <img id="art" src="images/red-fuji.jpg" alt="">
+                    <p>Your reference</p>
+                    <h2 id="name"></h2>
+                </div>
+                <label class="change">Change reference
+                    <!-- the options come from projects.js -->
+                    <select id="reference"></select>
+                </label>
+            </div>
+            <form>
+                <label>Service
+                    <select id="service">
+                        <option value="living-ink">Living Ink</option>
+                        <option value="flow-state">Flow State</option>
+                        <option value="still-life">Still Life</option>
+                        <option value="abstract-landscape">Abstract Landscape</option>
+                    </select>
+                </label>
+                <label>What do you have in mind?
+                    <textarea id="idea" required placeholder="Describe the piece you want us to make..."></textarea>
+                </label>
+                <div class="fields">
+                    <label>Reply email
+                        <input id="email" type="email" required placeholder="you@example.com">
+                    </label>
+                    <label>Deadline (optional)
+                        <input id="deadline" type="date">
+                    </label>
+                </div>
+                <button type="submit">Review request</button>
+                <p class="note">Demo form. You can confirm and save a copy here. No email is sent.</p>
+            </form>
+        </div>
+        <!-- review and confirmation use the same popup -->
+        <dialog aria-labelledby="request-title">
+            <h2 id="request-title" aria-live="polite">Review your request</h2>
+            <p id="preview"></p>
+            <div id="review">
+                <button id="edit">Edit</button>
+                <button id="confirm" class="button">Submit demo request</button>
+            </div>
+            <div id="receipt" hidden>
+                <p>This demo stays in your browser. Save a copy to keep your request.</p>
+                <button id="close">Close</button>
+                <a id="download" class="button" download="violet-request.txt">Save a copy</a>
+            </div>
+        </dialog>
+    </main>
+    <footer>
+        <span>© 2026 Violet Creative Solutions</span>
+        <a href="portfolio.html">Browse the portfolio</a>
+    </footer>
+</body>
+</html>

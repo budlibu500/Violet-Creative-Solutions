@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Home | Violet Creative Solutions</title>
+    <link rel="icon" type="image/png" href="images/violet-portrait.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="studio">
+    <header>
+        <a class="brand" href="index.html"><img src="images/violet-portrait.png" alt=""><strong>VIOLET</strong> <span>Creative Solutions</span></a>
+        <nav>
+            <a aria-current="page" href="index.html">Home</a>
+            <a href="portfolio.html">Portfolio</a>
+            <a href="commission.html">Commission</a>
+        </nav>
+    </header>
+    <main class="home">
+        <h1>I’ll let the <span>ink</span> do the talking.</h1>
+        <p>Illustration, animation and fine&nbsp;art by Violet Creative Solutions.</p>
+        <!-- each card opens the portfolio with that service selected -->
+        <div class="services">
+            <a class="service" href="portfolio.html?service=living-ink">
+                <img src="images/living-ink.png" alt="">
+                <div>
+                    <h2>Living Ink</h2>
+                    <p>Character art and illustration</p>
+                    <span class="button">View work</span>
+                </div>
+            </a>
+            <a class="service" href="portfolio.html?service=flow-state">
+                <img src="images/flow-state.png" alt="">
+                <div>
+                    <h2>Flow State</h2>
+                    <p>Animation and motion graphics</p>
+                    <span class="button">View work</span>
+                </div>
+            </a>
+            <a class="service" href="portfolio.html?service=still-life">
+                <img src="images/still-life.png" alt="">
+                <div>
+                    <h2>Still Life</h2>
+                    <p>Paintings of everyday objects</p>
+                    <span class="button">View work</span>
+                </div>
+            </a>
+            <a class="service" href="portfolio.html?service=abstract-landscape">
+                <img src="images/abstract-landscape.png" alt="">
+                <div>
+                    <h2>Abstract Landscape</h2>
+                    <p>Landscapes, abstracts and murals</p>
+                    <span class="button">View work</span>
+                </div>
+            </a>
+        </div>
+    </main>
+    <footer>
+        <span>© 2026 Violet Creative Solutions</span>
+        <button popovertarget="about">About the studio</button>
+        <a href="commission.html">Request a commission</a>
+    </footer>
+    <!-- the about button in the footer opens this -->
+    <section id="about" popover aria-labelledby="about-title">
+        <h2 id="about-title">About the studio</h2>
+        <p>Violet is a team of illustrators, painters and animators. We take commissions for character designs, cover art, still lifes and murals.</p>
+        <p>We often work on the same piece together. For a band, one of us might draw the album cover and another animate it for the stage.</p>
+        <button class="button" popovertarget="about" popovertargetaction="hide">Close</button>
+    </section>
+</body>
+</html>
